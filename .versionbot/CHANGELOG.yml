@@ -1,4 +1,54 @@
 - commits:
+    - subject: Harden the container image
+      hash: 6781b9c6806643cac32a956293e8221ec14a6ed6
+      body: |
+        - Bump builder to golang:1.27-trixie and runtime to debian:trixie-slim
+        - Build from the committed go.mod instead of running go mod init
+        - Build a static, stripped binary
+        - Run as an unprivileged user instead of root, as in the Node.js
+          hello-world example
+        - Exclude non-build files from the build context
+      footer:
+        Change-type: patch
+        change-type: patch
+        Signed-off-by: Rahul Thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+        signed-off-by: Rahul Thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+      author: Rahul Thakoor
+      nested: []
+    - subject: Update Go and add a go.mod
+      hash: 23771fc16740ac44bcb935d43e914ef6837694d3
+      body: |
+        Commit a go.mod targeting Go 1.27 instead of generating one at build
+        time. The server only uses the standard library, so there are no
+        module dependencies to update. Go 1.27.5 has no known OSV advisories,
+        while the previous 1.24.2 toolchain had 71.
+      footer:
+        Change-type: patch
+        change-type: patch
+        Signed-off-by: Rahul Thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+        signed-off-by: Rahul Thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+      author: Rahul Thakoor
+      nested: []
+    - subject: Rebrand the welcome page with the new balena logo and palette
+      hash: 38562df456c1d975c947740d1c7c158649f797cc
+      body: |
+        Replace the navbar logo with the new balena wordmark in warm white
+        ink on a plum black navbar. Add an SVG favicon of the balena b,
+        replacing the unreferenced favicon.ico.
+
+        Restyle the page in the brand palette with the system font stack
+        instead of Google Fonts, and recolour the confetti to match.
+      footer:
+        Change-type: patch
+        change-type: patch
+        Signed-off-by: Rahul Thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+        signed-off-by: Rahul Thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+      author: Rahul Thakoor
+      nested: []
+  version: 1.0.7
+  title: ""
+  date: 2026-12-15T08:22:32.100Z
+- commits:
     - subject: "patch: Replace base image with Docker Official base image"
       hash: 6de0affcb342f5ddfbbf8f77412ceb4aed4e0f4e
       body: ""
